@@ -96,3 +96,9 @@ def company_changes(company_id: int):
 @bp.get("/changes")
 def all_changes():
     return jsonify(models.list_changes(get_connection(), limit=50))
+
+
+@bp.get("/analytics")
+def analytics():
+    """Aggregated change analytics across the whole database."""
+    return jsonify(models.change_analytics(get_connection()))
