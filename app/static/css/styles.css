@@ -1,0 +1,78 @@
+/* IntelDrop component styles
+   Owner: Haider Sohail (Front-End UI & UX Engineer)
+   Tailwind handles layout/utility; this file defines the reusable component
+   classes referenced in the templates and a few signature details. */
+
+/* --- form fields --- */
+.field {
+  width: 100%;
+  background: #0b1220;
+  border: 1px solid #223049;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder { color: #5b6884; }
+.field:focus {
+  border-color: #f5b21a;
+  box-shadow: 0 0 0 3px rgba(245, 178, 26, 0.15);
+}
+
+/* --- buttons --- */
+.btn-primary {
+  background: #f5b21a;
+  color: #0b1220;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #223049;
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.btn-ghost:hover { border-color: #f5b21a; color: #f5b21a; }
+
+/* --- sidebar nav --- */
+.nav-link {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+  color: #9aa7c0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover { background: rgba(34, 48, 73, 0.5); color: #e2e8f0; }
+.nav-active { background: rgba(245, 178, 26, 0.12); color: #f5b21a; }
+
+/* --- severity chips --- */
+.chip {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.chip-info  { background: rgba(70, 211, 154, 0.12); color: #46d39a; border-color: rgba(70,211,154,0.3); }
+.chip-minor { background: rgba(245, 178, 26, 0.12); color: #f5b21a; border-color: rgba(245,178,26,0.3); }
+.chip-major,
+.chip-crit  { background: rgba(255, 107, 107, 0.12); color: #ff6b6b; border-color: rgba(255,107,107,0.3); }
+
+/* respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

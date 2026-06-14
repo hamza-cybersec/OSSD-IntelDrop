@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}IntelDrop{% endblock %} · IntelDrop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0b1220',   // page background
+            panel:  '#121a2b',   // cards
+            edge:   '#223049',   // borders
+            muted:  '#7d8aa3',   // secondary text
+            signal: '#f5b21a',   // the one accent: a detected change
+            ok:     '#46d39a',
+            warn:   '#f5b21a',
+            crit:   '#ff6b6b',
+          },
+          fontFamily: {
+            sans: ['"Segoe UI"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body class="h-full bg-ink text-slate-200 font-sans antialiased">
+  <div class="flex min-h-full">
+    <!-- Sidebar -->
+    <aside class="hidden md:flex w-60 flex-col border-r border-edge bg-panel/60 px-5 py-6">
+      <a href="{{ url_for('main.dashboard') }}" class="flex items-center gap-2 mb-8">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-signal shadow-[0_0_12px_2px_rgba(245,178,26,0.6)]"></span>
+        <span class="text-lg font-semibold tracking-tight text-white">IntelDrop</span>
+      </a>
+      <nav class="flex flex-col gap-1 text-sm">
+        {% set page = request.endpoint %}
+        <a href="{{ url_for('main.dashboard') }}"
+           class="nav-link {{ 'nav-active' if page == 'main.dashboard' else '' }}">Dashboard</a>
+        <a href="{{ url_for('main.audit_console') }}"
+           class="nav-link {{ 'nav-active' if page == 'main.audit_console' else '' }}">Audit console</a>
+      </nav>
+      <p class="mt-auto text-[11px] leading-relaxed text-muted">
+        Pricing &amp; feature intelligence watchdog. Tracks publicly accessible
+        SaaS pricing pages over time.
+      </p>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="flex items-center justify-between border-b border-edge px-6 py-4">
+        <h1 class="text-base font-semibold text-white">{% block heading %}{% endblock %}</h1>
+        <div class="text-xs font-mono text-muted">{% block subheading %}{% endblock %}</div>
+      </header>
+      <main class="flex-1 px-6 py-6">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

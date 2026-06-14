@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Audit console{% endblock %}
+{% block heading %}Audit console{% endblock %}
+{% block subheading %}manual scans &amp; run history{% endblock %}
+
+{% block content %}
+<div class="grid lg:grid-cols-3 gap-6">
+  <!-- Trigger panel -->
+  <section class="lg:col-span-1 rounded-xl border border-edge bg-panel p-5 h-fit">
+    <h2 class="text-sm font-semibold text-white mb-3">Run a scan</h2>
+    {% if companies %}
+    <label class="block text-xs text-muted mb-1">Target page</label>
+    <select id="audit-target" class="field mb-3">
+      {% for c in companies %}
+      <option value="{{ c.id }}">{{ c.name }}</option>
+      {% endfor %}
+    </select>
+    <div class="flex gap-2">
+      <button id="run-live" class="btn-primary flex-1">Scan live</button>
+      <button id="run-wayback" class="btn-ghost flex-1">Wayback</button>
+    </div>
+    <p id="console-feedback" class="mt-3 text-xs text-muted min-h-[1.5rem]"></p>
+    {% else %}
+    <p class="text-sm text-muted">Add a company on the dashboard first.</p>
+    {% endif %}
+  </section>
+
+  <!-- Run history -->
+  <section class="lg:col-span-2 rounded-xl border border-edge bg-panel p-5">
+    <h2 class="text-sm font-semibold text-white mb-3">Run history</h2>
+    {% if audits %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-[11px] uppercase tracking-wide text-muted">
+          <th class="py-2 font-medium">Target</th>
+          <th class="py-2 font-medium">Trigger</th>
+          <th class="py-2 font-medium">Status</th>
+          <th class="py-2 font-medium">Started</th>
+          <th class="py-2 font-medium">Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in audits %}
+        <tr class="border-t border-edge align-top">
+          <td class="py-2 text-slate-200">{{ a.company_name or '—' }}</td>
+          <td class="py-2 text-xs font-mono text-muted">{{ a.trigger }}</td>
+          <td class="py-2">
+            <span class="chip chip-{{ 'info' if a.status == 'success' else ('crit' if a.status == 'failed' else 'minor') }}">
+              {{ a.status }}
+            </span>
+          </td>
+          <td class="py-2 text-xs font-mono text-muted">{{ a.started_at }}</td>
+          <td class="py-2 text-xs text-slate-400 max-w-[18rem]">{{ a.message or '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-sm text-muted">No scans have been run yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/audit.js') }}"></script>
+{% endblock %}

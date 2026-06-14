@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block heading %}Not found{% endblock %}
+
+{% block content %}
+<div class="rounded-xl border border-edge bg-panel p-10 text-center">
+  <p class="text-2xl font-mono text-signal mb-2">404</p>
+  <p class="text-slate-300">That company isn’t on the watchlist.</p>
+  <a href="{{ url_for('main.dashboard') }}" class="btn-primary inline-block mt-4">Back to dashboard</a>
+</div>
+{% endblock %}
