@@ -4,6 +4,23 @@
 {% block subheading %}live monitoring overview{% endblock %}
 
 {% block content %}
+<style>
+  /* Change-feed filter chips (Haider Sohail - Front-End UI & UX) */
+  .filter-chip {
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid #223049;
+    color: #7d8aa3;
+    transition: color .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .filter-chip:hover { color: #e2e8f0; }
+  .filter-active {
+    background: rgba(245, 178, 26, 0.15);
+    color: #f5b21a;
+    border-color: rgba(245, 178, 26, 0.4);
+  }
+</style>
+
 <!-- Stat counters -->
 <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
   {% set cards = [
@@ -59,11 +76,21 @@
 
   <!-- Change feed -->
   <section class="lg:col-span-2 rounded-xl border border-edge bg-panel p-5">
-    <h2 class="text-sm font-semibold text-white mb-3">Recent changes</h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+      <h2 class="text-sm font-semibold text-white">Recent changes</h2>
+      {% if changes %}
+      <div id="severity-filter" class="flex gap-1.5 text-xs">
+        <button class="filter-chip filter-active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="major">Major</button>
+        <button class="filter-chip" data-filter="minor">Minor</button>
+        <button class="filter-chip" data-filter="info">Info</button>
+      </div>
+      {% endif %}
+    </div>
     {% if changes %}
-    <ul class="space-y-3">
+    <ul id="change-list" class="space-y-3">
       {% for ch in changes %}
-      <li class="rounded-lg border border-edge bg-ink/40 p-4">
+      <li class="change-card rounded-lg border border-edge bg-ink/40 p-4" data-severity="{{ ch.severity }}">
         <div class="flex items-center justify-between gap-3 mb-1">
           <a href="{{ url_for('main.company_detail', company_id=ch.company_id) }}"
              class="font-medium text-slate-100 hover:text-signal">{{ ch.company_name }}</a>
@@ -74,6 +101,7 @@
       </li>
       {% endfor %}
     </ul>
+    <p id="no-match" class="hidden text-sm text-muted mt-2">No changes match this filter.</p>
     {% else %}
     <p class="text-sm text-muted">
       No changes recorded yet. Run a scan from the watchlist to capture a baseline.

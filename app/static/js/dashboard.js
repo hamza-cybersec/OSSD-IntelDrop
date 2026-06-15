@@ -64,3 +64,31 @@ document.querySelectorAll("[data-audit]").forEach((btn) => {
     }
   });
 });
+
+
+// --- filter the change feed by severity (Haider Sohail) ---
+const filterBar = document.getElementById("severity-filter");
+if (filterBar) {
+  const cards = Array.from(document.querySelectorAll("#change-list .change-card"));
+  const noMatch = document.getElementById("no-match");
+
+  filterBar.querySelectorAll(".filter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const filter = chip.getAttribute("data-filter");
+
+      // highlight the active chip
+      filterBar.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("filter-active"));
+      chip.classList.add("filter-active");
+
+      // show or hide each change card based on its severity
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = filter === "all" || card.getAttribute("data-severity") === filter;
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+
+      if (noMatch) noMatch.classList.toggle("hidden", visible !== 0);
+    });
+  });
+}
